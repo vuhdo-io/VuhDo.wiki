@@ -1,4 +1,4 @@
-Custom flags are bouquet validator which accept a user defined function that returns a boolean value. These validators can be any valid Lua function which returns *true* or *false*.
+Custom flags are bouquet validators which accept a user defined anonymous function that returns a boolean value. These validators can be any valid anonymous Lua function which returns *true* or *false*.
 
 The function can access the *VUHDO_unitInfo* variable which is a table containing the relevant cached unit information.
 
