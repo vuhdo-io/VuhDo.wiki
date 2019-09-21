@@ -4,4 +4,4 @@ Append the spell or ability name with 'Rank(N)' where 'N' is the rank or level d
 
 For example:
 
-> Lesser Heal(Rank 2) 
+> *Lesser Heal(Rank 2)* 
