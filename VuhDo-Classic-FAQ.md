@@ -12,6 +12,6 @@ In Classic, Blizzard chose to deliberately hide the spell ID associated with var
 
 What this mean is that for example, a Priest could spell trace 'Lesser Heal' but not a Druid's 'Regrowth'.
 
-**3.  Why do the shield bar or other shield/absorb related features of VuhDo not work properly?
+**3.  Why do the shield bar or other shield/absorb related features of VuhDo not work properly?**
 
 In Classic, Blizzard chose to deliberately hide the amount of absorption on units.  At this time, VuhDo does not have addition tracking in place to work around this Blizzard API restriction. 
