@@ -5,3 +5,9 @@ Append the spell or ability name with 'Rank(N)' where 'N' is the rank or level d
 For example:
 
 > *Lesser Heal(Rank 2)* 
+
+**2.  Why does spell trace not work for some spells and abilities?**
+
+In Classic, Blizzard chose to deliberately hide the spell ID associated with various spell events. This means that VuhDo can only internally associate spell traces by name.  Blizzard further restricts fetching the ID for a given spell name if that spell is not known in the player's spellbook.  
+
+What this mean is that for example, a Priest could spell trace 'Lesser Heal' but not a Druid's 'Regrowth'.
