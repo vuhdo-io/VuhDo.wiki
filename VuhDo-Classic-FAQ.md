@@ -15,3 +15,7 @@ What this mean is that for example, a Priest could spell trace 'Lesser Heal' but
 **3.  Why do the shield bar or other shield/absorb related features of VuhDo not work properly?**
 
 In Classic, Blizzard chose to deliberately hide the amount of absorption on units.  At this time, VuhDo does not have any additional tracking in place to work around this Blizzard API restriction. 
+
+**4.  Why do threat marks or other threat related features of VuhDo not work properly?**
+
+In Classic, Blizzard chose to deliberately hide the threat associated with various units.  At this time, VuhDo does not have a variable solution to work around this limitation by estimating threat.
