@@ -33,7 +33,14 @@ Unit information (*VUHDO_unitInfo* table):
 * className - string - the unit's class name prettified
 * connected - boolean - true if unit is connected
 * dead - boolean - true if unit is dead
-* debuff - boolean - true if the unit has an active debuff
+* debuff - number - the unit's last active debuff type
+  * 0 - no active debuff
+  * 1 - poison
+  * 2 - disease
+  * 3 - magic
+  * 4 - curse
+  * 6 - custom debuff
+  * 7 - missing Buff Watch aura
 * debuffName - string - the most recent debuff on the unit
 * fullName - string - the full name of the unit
 * group - number - the group the unit is in
