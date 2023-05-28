@@ -13,6 +13,8 @@ The follow is a more complicated example which returns true only if the player's
 return ((select(2,GetSpellCooldown("Prayer of Mending")) == 0) and ((VUHDO_unitInfo["health"] / VUHDO_unitInfo["healthmax"]) < 0.9)) and true or false;
 ```
 
+More example bouquets using custom flags of various kinds can be found on [wago.io](https://wago.io/p/Ivaria).
+
 Unit information (`VUHDO_unitInfo` table):  
 
 | key | type / value | value description |
