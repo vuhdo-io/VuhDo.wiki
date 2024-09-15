@@ -1,4 +1,4 @@
-Custom flags are bouquet validators which accept a user defined anonymous function that returns a boolean value. This allows for any custom condition to be used as part of the evaluation of a bouquet's chain of validators.  These custom flag validators can be any valid anonymous Lua function which returns `true` or `false`.
+Custom flags are bouquet validators which accept a user defined anonymous function that returns a boolean value. This allows for any custom condition to be used as part of the evaluation of a bouquet's chain of validators.  These custom flag validators can be any valid Lua snippet which returns `true` or `false`.
 
 ## Table of Contents
 
