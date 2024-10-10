@@ -117,7 +117,7 @@ Unit information (`VUHDO_unitInfo` table):
 | petUnit | string | the unit's pet unit ID |
 | power | number | the unit's current power |
 | powermax | number | the unit's maximum power |
-| powertype | number | the type of power |
+| powertype | number | the type of power (see: https://warcraft.wiki.gg/wiki/Enum.PowerType) |
 | | 0 | mana |
 | | 1 | rage |
 | | 2 | focus |
