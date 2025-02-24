@@ -66,7 +66,7 @@ return VUHDO_hasUnitHot(VUHDO_unitInfo["unit"], "Atonement");
 
 ## More Examples
 
-More example bouquets using custom flags of various kinds can be found via [Ivaria's profile on wago.io](https://wago.io/p/Ivaria).  Note that not all of these have been updated to use the new Debuff and HoT Icon APIs.
+More example bouquets using custom flags of various kinds can be found via [Ivaria's profile on wago.io](https://wago.io/search/imports/wow/vuhdo?q=User%3A%22Ivaria%22).  Note that not all of these have been updated to use the new Debuff and HoT Icon APIs.
 
 ## Unit Information Table Schema
 
