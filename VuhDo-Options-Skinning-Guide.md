@@ -1,6 +1,4 @@
-Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the Options UI—not raid frames—and switch live without `/reload`.
-
-> **Blizzard reference:** The Blizzard API docs and UI source code are available in the `wow-ui-source/` subdirectory (and `BlizzardAPI/`). Consult them when verifying WoW frame/texture API behavior.
+Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the Options UI and not the actual VuhDo unit frames.
 
 ## Table of Contents
 
