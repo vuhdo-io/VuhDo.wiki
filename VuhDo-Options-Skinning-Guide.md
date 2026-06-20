@@ -1,4 +1,5 @@
-Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the Options UI and not the actual VuhDo unit frames.
+
+Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the VuhDo Options UI and not the actual VuhDo unit frames.
 
 ## Table of Contents
 
@@ -93,6 +94,7 @@ All fields are optional except that at least one visual property should differ f
 | `tabLabelColors` | table | `{ active, inactive }` font color tables for pill-style tab labels. |
 | `tabIcons` | table | Map of tab panel frame name → glyph texture path (required when `tabStyle = "glyph"`). |
 | `radioSwatchOffsetY` | number | Vertical anchor offset (pixels) applied to radio/tab swatch frames. |
+| `font` | string | Full path to a `.ttf`/`.otf` font face applied to all option labels and edit boxes. Native font size and flags are preserved. See [Custom fonts](#custom-fonts). |
 
 ### `backdropColors` keys
 
@@ -137,6 +139,19 @@ Each entry uses VuhDo color components:
 | `inactive` | Unchecked tab label text |
 
 Uses the same `{ TR, TG, TB, TO }` format as `fontColors`. When omitted, pill tabs restore native label colors.
+
+### Custom fonts
+
+Set `font` to swap the typeface used across the entire VuhDo Options UI (labels, titles, values, and edit boxes):
+
+```lua
+["font"] = "Interface\\AddOns\\MySkin\\Fonts\\custom.ttf",
+```
+
+- Provide the **full path** to a font bundled with your addon (or any path WoW can load). Relative names are not resolved.
+- The skin engine snapshots each region's native font and re-applies your face while **preserving the native size and flags**, so layout stays intact.
+- Switching back to Classic (or any skin without `font`) restores the original native faces, so live skin swapping works without a reload.
+- CJK guard: on `zhCN`, `zhTW`, and `koKR` clients the custom face is skipped so VuhDo keeps the locale's required glyph-capable font. Color and other styling still apply.
 
 ### Color array format
 
