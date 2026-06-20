@@ -1,4 +1,6 @@
-Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons). Skins apply only to the Options UI—not raid frames—and switch live without `/reload`.
+Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the Options UI—not raid frames—and switch live without `/reload`.
+
+> **Blizzard reference:** The Blizzard API docs and UI source code are available in the `wow-ui-source/` subdirectory (and `BlizzardAPI/`). Consult them when verifying WoW frame/texture API behavior.
 
 ## Table of Contents
 
@@ -7,6 +9,7 @@ Third-party addons can register custom visual themes ("skins") for the **VuhDo O
 * [Skin Data Schema](#skin-data-schema)
 * [Texture Keys](#texture-keys)
 * [Tab Icon Frame Names](#tab-icon-frame-names)
+* [XML KeyValues Hooks](#xml-keyvalues-hooks)
 * [Public API](#public-api)
 * [Packaging and Distribution](#packaging-and-distribution)
 * [Example Addon](#example-addon)
@@ -18,9 +21,9 @@ VuhDo Options ships two built-in skins registered through the same API third par
 | Registry name | Display name | Description |
 |---------------|--------------|-------------|
 | `Classic` | Classic | Original VuhDo Options look (pill tabs, classic sliders) |
-| `Dark` | Dark | Dark theme with arrow sliders and glyph tab icons |
+| `Dark` | Dark | Dark theme with arrow sliders, hidden checkbox faces, and badge-only icon buttons |
 
-Users select a skin from the **Theme** combo box in the Options header. The choice persists in `VUHDO_OPTIONS_SETTINGS["SKIN"]`.
+Users select a skin from the **Theme** combo box in **Tools → Reset → Skin**. The choice persists in `VUHDO_OPTIONS_SETTINGS["SKIN"]`.
 
 When a component is shown, VuhDo applies the active skin via a hook on `VUHDO_lnfPatchFont`. Registering or switching skins while Options is open updates visible frames immediately.
 
@@ -33,7 +36,7 @@ When a component is shown, VuhDo applies the active skin via a hook on `VUHDO_ln
 **YourSkinAddon.toc:**
 
 ```
-## Interface: 120005
+## Interface: 120007
 ## Title: My VuhDo Options Skin
 ## Dependencies: VuhDoOptions
 ## LoadOnDemand: 0
@@ -64,7 +67,7 @@ VUHDO_registerSkin("MySkin", {
 
 ## Skin Data Schema
 
-All fields are optional except that at least one visual property should differ from defaults for a meaningful skin. Unknown top-level keys produce a warning but do not block registration.
+All fields are optional except that at least one visual property should differ from defaults for a meaningful skin. Unknown top-level keys produce a `{VuhDo}` chat warning but do not block registration.
 
 ### Top-level fields
 
@@ -72,13 +75,26 @@ All fields are optional except that at least one visual property should differ f
 |-------|------|-------------|
 | `displayName` | string | Label shown in the Theme combo box. Defaults to the registry name. |
 | `sliderStyle` | string | `"classic"` (default) or `"arrows"` (thin track with step buttons). |
-| `tabStyle` | string | `"pill"` (default) or `"glyph"` (monochrome icon tabs). |
+| `tabStyle` | string | `"pill"` (default) or `"glyph"` (monochrome icon tabs). Glyph tabs require `tabIcons`. |
+| `toggleStyle` | string | `"box"` (default) or `"dot"` for tri-state check buttons. |
+| `checkFaceHidden` | boolean | When `true`, hides checkbox/radio button face textures (check mark swatch remains). |
+| `badgeOnlyButtons` | boolean | When `true`, buttons with XML `skinBadgeOnly` hide their normal/pushed/disabled face (icon badge only). |
+| `imagesPath` | string | Base path prefix for indicator preview images (Panel → Indicators schema textures). Defaults to `Interface\AddOns\VuhDoOptions\Images\`. |
 | `textures` | table | Map of texture key → full file path override. |
 | `textureTints` | table | Map of texture key → `{ R, G, B, A? }` vertex color. |
 | `backdropColors` | table | Map of backdrop role → `{ bg, border }` color tables. |
 | `fontColors` | table | Map of label role → `{ TR, TG, TB, TO }` text color. |
 | `sliderArrowColor` | table | `{ R, G, B, A? }` for arrow slider step buttons. |
-| `tabIcons` | table | Map of tab panel frame name → glyph texture path (for `tabStyle = "glyph"`). |
+| `accentColor` | table | `{ R, G, B, A? }` active glyph/tab accent color. |
+| `glyphColor` | table | `{ R, G, B, A? }` inactive glyph color. |
+| `entrySelectColor` | table | `{ R, G, B, A? }` selected list-entry background (bouquet items, key assignments). |
+| `swatchBorderColor` | table | `{ R, G, B, A? }` color-picker swatch border (Buffs → Config, etc.). |
+| `indicatorPlate` | table | `{ R, G, B, A? }` background plate tint for Panel → Indicators schema previews. |
+| `comboItemColors` | table | `{ normal, hover }` backdrop colors for combo dropdown items. |
+| `triStateValueColors` | table | Array of three `{ R, G, B, A? }` colors for tri-state value labels (states 1–3). |
+| `tabLabelColors` | table | `{ active, inactive }` font color tables for pill-style tab labels. |
+| `tabIcons` | table | Map of tab panel frame name → glyph texture path (required when `tabStyle = "glyph"`). |
+| `radioSwatchOffsetY` | number | Vertical anchor offset (pixels) applied to radio/tab swatch frames. |
 
 ### `backdropColors` keys
 
@@ -86,8 +102,9 @@ All fields are optional except that at least one visual property should differ f
 |-----|------------|
 | `slider` | Horizontal/vertical sliders, color-picker sliders |
 | `frame` | Standard option frames |
-| `panel` | Panel containers |
+| `panel` | Panel containers, list entries |
 | `scroll` | Scroll bars and scroll panels |
+| `footer` | Bottom append panels (Okay/Cancel bar) |
 
 Each entry may include:
 
@@ -100,9 +117,9 @@ Each entry may include:
 
 | Key | Applied to |
 |-----|------------|
-| `normal` | Standard labels (`*Label`, `*Label2`, `*Text`) |
+| `normal` | Standard labels (`*Label`, `*Label2`, `*Text`, edit boxes) |
 | `title` | Title labels (`*Title`) |
-| `active` | Active-state text |
+| `active` | Active/hover-state text |
 | `value` | Value readouts (`*Value`) |
 
 Each entry uses VuhDo color components:
@@ -114,26 +131,59 @@ Each entry uses VuhDo color components:
 ["TO"] = 1,     -- text opacity
 ```
 
+### `tabLabelColors` keys
+
+| Key | Applied to |
+|-----|------------|
+| `active` | Checked tab label text |
+| `inactive` | Unchecked tab label text |
+
+Uses the same `{ TR, TG, TB, TO }` format as `fontColors`. When omitted, pill tabs restore native label colors.
+
 ### Color array format
 
-All color arrays (`textureTints` values, `sliderArrowColor`, backdrop `bg`/`border`) are tables of 3 or 4 **numeric** values in the 0–1 range: `{ R, G, B }` or `{ R, G, B, A }`.
+All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, backdrop `bg`/`border`, etc.) are tables of 3 or 4 **numeric** values in the 0–1 range: `{ R, G, B }` or `{ R, G, B, A }`.
+
+### Structural variants
+
+**Slider style `"arrows"`:** Shows `DecLeft`/`DecRight` step buttons on slider frames and uses a thin white track fill. Set `sliderArrowColor` to tint the arrow chevrons.
+
+**Tab style `"glyph"`:** Hides pill tab backgrounds and shows a `$parentGlyph` texture per tab. Requires a `tabIcons` entry for each tab panel frame name. Set `accentColor` / `glyphColor` for checked/unchecked tinting.
+
+**Toggle style `"dot"`:** Replaces tri-state checkbox boxes with a tinted status dot (`status_dot` texture key).
+
+**`checkFaceHidden`:** Hides the normal/pushed face on standard checkboxes and radio buttons while keeping the check-mark swatch visible.
+
+**`badgeOnlyButtons`:** When combined with XML `skinBadgeOnly="true"` on a button, hides the button chrome so only the overlay icon is visible.
 
 ## Texture Keys
 
-Override or tint textures by **basename key**. If a skin does not supply a `textures` entry, the default Classic asset is used (tints still apply).
+Override or tint textures by **basename key**. The skin engine snapshots each texture's native path and vertex color on first touch, then applies your override or restores the snapshot when switching skins.
+
+If a skin does not supply a `textures` entry for a key, the default Classic asset path is used (tints still apply).
+
+### Structural texture keys
+
+These keys correspond to default assets under `Interface\AddOns\VuhDoOptions\Images\`:
 
 | Key | Used for |
 |-----|----------|
-| `blue_dk_square_16_16` | Dark square backdrop fill |
+| `blue_dk_square_16_16` | Dark square backdrop fill, square demo widgets |
+| `scroll_bar_bg_16_16` | Scroll bar background fill |
 | `blue_lt_square_16_16` | Light square backdrop fill |
-| `button_combo_32_32` | Combo box segments |
+| `button_combo_32_32` | Combo box arrow segment |
 | `button_combo_edit_128_32` | Combo edit field |
 | `button_combo_pressed_32_32` | Combo arrow pressed state |
 | `button_normal_128_32` | Standard button normal state |
 | `button_pressed_128_32` | Standard button pressed state |
-| `button_up_32_32` | Combo dropdown arrow |
-| `icon_black` | Color swatch background |
+| `button_up_32_32` | Combo dropdown arrow, slider step buttons |
+| `icon_black` | Radio/swatch background |
 | `icon_aura` | Active swatch highlight |
+| `icon_blue_square` | Checkbox swatch |
+| `icon_check` | Checkbox check mark |
+| `icon_white` | Radio check mark |
+| `status_dot` | Tri-state dot toggle, status indicators |
+| `combo_select_dot` | Combo item selection dot |
 | `input_border_1` | Input border |
 | `panel_edges_1` | Panel edge set 1 |
 | `panel_edges_2` | Panel edge set 2 |
@@ -142,8 +192,38 @@ Override or tint textures by **basename key**. If a skin does not supply a `text
 | `panel_edges_4` | Panel edge set 4 |
 | `slider_thumb_h` | Horizontal slider thumb |
 | `slider_thumb_v` | Vertical slider thumb |
-| `tabstop_active` | Active tab / check mark |
+| `tabstop_active` | Active tab check mark |
 | `tabstop_inactive` | Inactive tab background |
+
+### Badge icon keys
+
+Used by icon buttons and layout-declared `skinIconKey` / `skinNormalKey` overrides:
+
+| Key | Used for |
+|-----|----------|
+| `icon_okay` | Okay button |
+| `icon_cancel` | Cancel / remove buttons |
+| `icon_plus` | Add buttons |
+| `icon_share` | Share button |
+| `icon_question` | Test button |
+| `icon_apply_all` | Apply-to-all button |
+| `icon_font` | Font picker button |
+| `icon_back` | Back button |
+| `icon_arrow_up` | Move-up buttons |
+| `icon_arrow_down` | Move-down buttons |
+
+Button names are also matched heuristically (e.g. `*OkayButton*` → `icon_okay`) when no explicit key is set.
+
+### Tint-only keys
+
+These keys have no default standalone asset; they recolor existing textures via `textureTints`:
+
+| Key | Used for |
+|-----|----------|
+| `icon_red` | Red tint overlay |
+| `icon_white_square` | White square tint |
+| `icon_check_2` | Alternate check tint |
+| `bar_example` | Bar preview tint (Panel → Indicators) |
 
 **Override example:**
 
@@ -160,7 +240,7 @@ Texture paths must be valid WoW texture paths (typically `.tga` files under your
 
 ## Tab Icon Frame Names
 
-When `tabStyle` is `"glyph"`, map tab panel global frame names to glyph texture paths in `tabIcons`:
+When `tabStyle` is `"glyph"`, map tab panel global frame names to glyph texture paths in `tabIcons`. Built-in skins use `"pill"` tabs; glyph tabs are intended for third-party skins that supply their own icon set.
 
 | Frame name | Options section |
 |------------|-----------------|
@@ -184,6 +264,41 @@ When `tabStyle` is `"glyph"`, map tab panel global frame names to glyph texture 
 | `VuhDoNewOptionsPanelIndicators` | Panel → Indicators |
 | `VuhDoNewOptionsPanelMisc` | Panel → Misc |
 
+Example:
+
+```lua
+["tabStyle"] = "glyph",
+["tabIcons"] = {
+	["VuhDoNewOptionsGeneral"] = "Interface\\AddOns\\MySkin\\glyphs\\tab_general",
+	["VuhDoNewOptionsColors"] = "Interface\\AddOns\\MySkin\\glyphs\\tab_colors",
+},
+["accentColor"] = { 0.45, 0.68, 0.95, 1 },
+["glyphColor"] = { 0.55, 0.58, 0.63, 1 },
+```
+
+## XML KeyValues Hooks
+
+VuhDo Options XML layouts can declare per-widget skin hints via `<KeyValues>`:
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `skinIconKey` | string | Texture key for the button's `$parentIcon` overlay (e.g. `"icon_plus"`). |
+| `skinNormalKey` | string | Texture key for the button's normal texture (e.g. `"icon_arrow_up"`). |
+| `skinBadgeOnly` | boolean | When `true` **and** the active skin sets `badgeOnlyButtons = true`, hides the button face so only the icon badge shows. |
+
+Example (remove button with badge-only icon):
+
+```xml
+<Button name="$parentRemoveButton" inherits="VuhDoRemoveItemButtonTemplateSmall">
+	<KeyValues>
+		<KeyValue key="skinIconKey" value="icon_cancel" type="string"/>
+		<KeyValue key="skinBadgeOnly" value="true" type="boolean"/>
+	</KeyValues>
+</Button>
+```
+
+Templates `VuhDoTestButtonTemplate`, `VuhDoFontButtonTemplate`, and `VuhDoShareButtonTemplate` ship with default `skinIconKey` values.
+
 ## Public API
 
 ### `VUHDO_registerSkin(aName, aSkinData)`
@@ -193,7 +308,7 @@ Register or replace a skin. **Last registration wins**—built-in skins can be o
 - `aName` — Registry key stored in `VUHDO_OPTIONS_SETTINGS["SKIN"]` (non-blank string).
 - `aSkinData` — Skin definition table (see [Skin Data Schema](#skin-data-schema)).
 
-Validation is strict: invalid `sliderStyle`, `tabStyle`, or malformed color tables cause registration to fail with a `{VuhDo}` chat message.
+Validation is strict: invalid enum values (`sliderStyle`, `tabStyle`, `toggleStyle`) or malformed color/boolean tables cause registration to fail with a `{VuhDo}` chat message.
 
 If Options is already open and the registered skin is currently active, the UI refreshes immediately.
 
@@ -238,4 +353,4 @@ docs/examples/VuhDoSkin_Midnight/
 └── VuhDoSkin_Midnight.lua
 ```
 
-Copy the folder to `Interface\AddOns\VuhDoSkin_Midnight\` to try it. The example uses color tints and backdrop overrides only (no custom texture files), demonstrating the smallest useful skin.
+Copy the folder to `Interface\AddOns\VuhDoSkin_Midnight\` to try it. The example uses color tints and backdrop overrides only (no custom texture files), demonstrating the smallest useful skin with arrow sliders and pill tabs.
