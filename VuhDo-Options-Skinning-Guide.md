@@ -76,8 +76,8 @@ All fields are optional except that at least one visual property should differ f
 | `tabStyle` | string | `"pill"` (default) or `"glyph"` (monochrome icon tabs). Glyph tabs require `tabIcons`. |
 | `toggleStyle` | string | `"box"` (default) or `"dot"` for tri-state check buttons. |
 | `checkFaceHidden` | boolean | When `true`, hides checkbox/radio button face textures (check mark swatch remains). |
-| `checkLabelLeft` | boolean | When `true`, anchors checkbox/radio labels beside the control instead of the button's right edge. |
-| `checkGroupPlate` | table | `{ R, G, B, A? }` faint grouping plate tint shown when `checkFaceHidden` is also set. |
+| `checkLabelLeft` | boolean | When `true`, anchors checkbox/radio labels beside the control, vertically centered; two-line labels keep correct top/bottom order. |
+| `checkGroupPlate` | table | Optional `{ R, G, B, A? }` faint grouping plate tint when `checkFaceHidden` is also set (not used by bundled Dark). |
 | `badgeOnlyButtons` | boolean | When `true`, buttons with XML `skinBadgeOnly` hide their normal/pushed/disabled face (icon badge only). |
 | `imagesPath` | string | Base path prefix for indicator preview images (Panel → Indicators schema textures). Defaults to `Interface\AddOns\VuhDoOptions\Images\`. |
 | `textures` | table | Map of texture key → full file path override. |
@@ -168,7 +168,7 @@ All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, back
 
 **`checkFaceHidden`:** Hides the normal/pushed face on standard checkboxes and radio buttons while keeping the check-mark swatch visible.
 
-**`checkLabelLeft` + `checkGroupPlate`:** When a flat skin hides the Classic button plate (`checkFaceHidden`), labels can feel disconnected from their controls. Set `checkLabelLeft = true` to anchor `*Label` / `*Label2` beside the control glyph. Optionally set `checkGroupPlate` to a faint `{ R, G, B, A? }` tint so the normal texture remains visible as a subtle grouping plate behind the control and label. When `checkGroupPlate` is omitted, the face stays fully hidden.
+**`checkLabelLeft` + `checkGroupPlate`:** When a flat skin hides the Classic button plate (`checkFaceHidden`), labels can feel disconnected from their controls. Set `checkLabelLeft = true` to anchor `*Label` / `*Label2` beside the control glyph, vertically centered on the button; two-line labels (`*Label` + non-empty `*Label2`) stack in native order. Optionally set `checkGroupPlate` to a faint `{ R, G, B, A? }` tint so the normal texture remains visible as a subtle grouping plate (third-party opt-in; bundled Dark omits this). When `checkGroupPlate` is omitted, the face stays fully hidden.
 
 **Checkbox hover:** On mouseover, checkbox label text uses `accentColor` when defined; otherwise it falls back to `fontColors.active`. On mouse leave, labels restore `fontColors.normal`.
 
