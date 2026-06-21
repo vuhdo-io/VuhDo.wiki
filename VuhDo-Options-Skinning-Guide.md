@@ -1,4 +1,3 @@
-
 Third-party addons can register custom visual themes ("skins") for the **VuhDo Options** configuration UI. Skins support texture file overrides, runtime color tints, backdrop colors, font colors, and structural variants (slider arrow buttons, tab glyph icons, tri-state dot toggles). Skins apply only to the VuhDo Options UI and not the actual VuhDo unit frames.
 
 ## Table of Contents
@@ -24,7 +23,7 @@ VuhDo Options ships two built-in skins registered through the same API third par
 
 Users select a skin from the **Theme** combo box in **Tools → Reset → Skin**. The choice persists in `VUHDO_OPTIONS_SETTINGS["SKIN"]`.
 
-When a component is shown, VuhDo applies the active skin via a hook on `VUHDO_lnfPatchFont`. Registering or switching skins while Options is open updates visible frames immediately.
+When a component is shown, VuhDo applies the active skin via a hook on `VUHDO_lnfPatchFont`. Registering or switching skins while Options is open updates visible frames immediately. Skins affect only the VuhDo Options UI; live displays such as Buff Watch keep their own configured colors and fonts.
 
 ## Quick Start
 
@@ -84,7 +83,7 @@ All fields are optional except that at least one visual property should differ f
 | `backdropColors` | table | Map of backdrop role → `{ bg, border }` color tables. |
 | `fontColors` | table | Map of label role → `{ TR, TG, TB, TO }` text color. |
 | `sliderArrowColor` | table | `{ R, G, B, A? }` for arrow slider step buttons. |
-| `accentColor` | table | `{ R, G, B, A? }` active glyph/tab accent color. |
+| `accentColor` | table | `{ R, G, B, A? }` active glyph/tab accent color and checkbox label hover tint. |
 | `glyphColor` | table | `{ R, G, B, A? }` inactive glyph color. |
 | `entrySelectColor` | table | `{ R, G, B, A? }` selected list-entry background (bouquet items, key assignments). |
 | `swatchBorderColor` | table | `{ R, G, B, A? }` color-picker swatch border (Buffs → Config, etc.). |
@@ -119,7 +118,7 @@ Each entry may include:
 |-----|------------|
 | `normal` | Standard labels (`*Label`, `*Label2`, `*Text`, edit boxes) |
 | `title` | Title labels (`*Title`) |
-| `active` | Active/hover-state text |
+| `active` | Active-state text (fallback checkbox hover tint when `accentColor` is omitted) |
 | `value` | Value readouts (`*Value`) |
 
 Each entry uses VuhDo color components:
@@ -166,6 +165,8 @@ All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, back
 **Toggle style `"dot"`:** Replaces tri-state checkbox boxes with a tinted status dot (`status_dot` texture key).
 
 **`checkFaceHidden`:** Hides the normal/pushed face on standard checkboxes and radio buttons while keeping the check-mark swatch visible.
+
+**Checkbox hover:** On mouseover, checkbox label text uses `accentColor` when defined; otherwise it falls back to `fontColors.active`. On mouse leave, labels restore `fontColors.normal`.
 
 **`badgeOnlyButtons`:** When combined with XML `skinBadgeOnly="true"` on a button, hides the button chrome so only the overlay icon is visible.
 
