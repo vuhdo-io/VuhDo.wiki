@@ -114,6 +114,12 @@ Each entry may include:
 ["border"] = { 0.23, 0.24, 0.27, 1 },  -- border RGBA (0–1)
 ```
 
+### Backgrounds: backdrop colors vs textures
+
+Solid panel, frame, slider, scroll, and footer **backgrounds** in VuhDo Options are WoW frame backdrops: a neutral white fill recolored at runtime via `SetBackdropColor`. To change a background, set the matching `backdropColors` role's `bg` (and optionally `border`). These fills are intentionally **not** skinnable through `textures`.
+
+Use `textures` and `textureTints` for discrete image assets—buttons, icons, tab glyphs, slider thumbs, panel edge sets—not for the flat fills behind panels and frames.
+
 ### `fontColors` keys
 
 | Key | Applied to |
@@ -179,6 +185,8 @@ All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, back
 Override or tint textures by **basename key**. The skin engine snapshots each texture's native path and vertex color on first touch, then applies your override or restores the snapshot when switching skins.
 
 If a skin does not supply a `textures` entry for a key, the default Classic asset path is used (tints still apply).
+
+**Shared fill textures:** The neutral backdrop fill `Interface\AddOns\VuhDo\Images\white_square_16_16` and the tint source `icon_white_square` are shared across many Options widgets **and** live VuhDo unit frames (health/power bars, HoT and aura icons, the `Plain White` statusbar/border SharedMedia entry, target highlight). Do **not** replace these `.tga` files or point skin paths at them. Recolor Options backgrounds via `backdropColors`; recolor widget tints via `textureTints`. Note that `white_square_16_16` is a backdrop `bgFile`, not an overridable skin texture key—it does not appear in the tables below.
 
 ### Structural texture keys
 
