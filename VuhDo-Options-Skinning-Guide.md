@@ -89,7 +89,8 @@ All fields are optional except that at least one visual property should differ f
 | `glyphColor` | table | `{ R, G, B, A? }` inactive glyph color. |
 | `entrySelectColor` | table | `{ R, G, B, A? }` selected list-entry background (bouquet items, key assignments). |
 | `swatchBorderColor` | table | `{ R, G, B, A? }` color-picker swatch border (Buffs → Config, etc.). |
-| `indicatorPlate` | table | `{ R, G, B, A? }` background plate tint for Panel → Indicators schema previews. |
+| `indicatorPlate` | table | `{ R, G, B, A? }` background plate tint for Panel → Indicators schema previews. When set and `indicatorLabelPlate` is omitted, the indicator name strip behind slot labels is hidden. |
+| `indicatorLabelPlate` | table | `{ R, G, B, A? }` vertex tint for the Classic name strip behind each indicator slot label (e.g. "Side Left"). `A = 0` hides the strip. When omitted, the strip is hidden if `indicatorPlate` is set; otherwise Classic uses a white strip at 0.9 alpha. This is **not** a `backdropColors` role. |
 | `comboItemColors` | table | `{ normal, hover }` backdrop colors for combo dropdown items. |
 | `triStateValueColors` | table | Array of three `{ R, G, B, A? }` colors for tri-state value labels (states 1–3). |
 | `tabLabelColors` | table | `{ active, inactive }` font color tables for pill-style tab labels. |
@@ -158,11 +159,24 @@ Set `font` to swap the typeface used across the entire VuhDo Options UI (labels,
 - Provide the **full path** to a font bundled with your addon (or any path WoW can load). Relative names are not resolved.
 - The skin engine snapshots each region's native font and re-applies your face while **preserving the native size and flags**, so layout stays intact.
 - Switching back to Classic (or any skin without `font`) restores the original native faces, so live skin swapping works without a reload.
-- CJK guard: on `zhCN`, `zhTW`, and `koKR` clients the custom face is skipped so VuhDo keeps the locale's required glyph-capable font. Color and other styling still apply.
+- CJK substitution: on `zhCN`, `zhTW`, and `koKR` clients VuhDo applies the in-game UI font (`GameFontNormal`) to all Options labels, titles, values, and edit boxes instead of bundled Latin faces or a skin's custom `font`. Native size and flags are preserved; color and other skin styling still apply.
 
 ### Color array format
 
-All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, backdrop `bg`/`border`, etc.) are tables of 3 or 4 **numeric** values in the 0–1 range: `{ R, G, B }` or `{ R, G, B, A }`.
+All color arrays (`textureTints` values, `sliderArrowColor`, `accentColor`, backdrop `bg`/`border`, `indicatorPlate`, `indicatorLabelPlate`, etc.) are tables of 3 or 4 **numeric** values in the 0–1 range: `{ R, G, B }` or `{ R, G, B, A }`.
+
+### Panel → Indicators name strip
+
+Classic draws a small white contrast strip (`white_square_16_16` at 0.9 alpha) behind each indicator slot label so dark text stays readable over the schema diagram. That strip is **not** controlled by `backdropColors` or `textures`.
+
+- Set `indicatorLabelPlate` to tint or hide the strip (`{ 0, 0, 0, 0 }` removes it without affecting the schema plate).
+- When `indicatorLabelPlate` is omitted, bundled Dark hides the strip automatically because `indicatorPlate` is set; Classic leaves the white strip visible.
+
+Example for a Classic-layout dark skin:
+
+```lua
+["indicatorLabelPlate"] = { 0, 0, 0, 0 },
+```
 
 ### Structural variants
 
