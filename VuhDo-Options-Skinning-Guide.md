@@ -159,7 +159,7 @@ Set `font` to swap the typeface used across the entire VuhDo Options UI (labels,
 - Provide the **full path** to a font bundled with your addon (or any path WoW can load). Relative names are not resolved.
 - The skin engine snapshots each region's native font and re-applies your face while **preserving the native size and flags**, so layout stays intact.
 - Switching back to Classic (or any skin without `font`) restores the original native faces, so live skin swapping works without a reload.
-- CJK substitution: on `zhCN`, `zhTW`, and `koKR` clients VuhDo applies the in-game UI font (`GameFontNormal`) to all Options labels, titles, values, and edit boxes instead of bundled Latin faces or a skin's custom `font`. Native size and flags are preserved; color and other skin styling still apply.
+- CJK substitution: on `zhCN`, `zhTW`, and `koKR` clients VuhDo applies the in-game UI font (`GameFontNormal`) to all Options labels, titles, values, and edit boxes instead of bundled Latin faces or a skin's custom `font`. Size is normalized to 12; font flags and color styling are preserved.
 
 ### Color array format
 
