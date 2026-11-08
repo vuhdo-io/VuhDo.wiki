@@ -242,10 +242,11 @@ Forces Blizzard **addon restriction** CVars on or off (combat/encounter/challeng
 |---|---|
 | **Syntax** | `/vd aura dump [unit] [indicator] [-v]` |
 | **Default unit** | `player` |
-| **Arguments** | Any order. `-v` turns on verbose output. A unit ID (`player`, `target`, `raidN`, `partyN`, etc.) picks the unit. Anything else is treated as an **indicator name** to limit the output to (not case-sensitive). |
+| **Arguments** | Any order. `-v` turns on verbose output. A unit ID (`player`, `target`, `raidN`, `partyN`, etc.) picks the unit. Anything else is treated as an **indicator key** to limit the output to (not case-sensitive). |
+| **Indicator keys** | `HEALTH_BAR`, `MANA_BAR`, `BACKGROUND_BAR`, `AGGRO_BAR`, `THREAT_BAR`, `MOUSEOVER_HIGHLIGHT`, `SIDE_LEFT`, `SIDE_RIGHT`, `BAR_BORDER`, `CLUSTER_BORDER`, `SWIFTMEND_INDICATOR`, `THREAT_MARK`, `DISPEL_OVERLAY` |
 | **Effect** | Prints compact aura container / overlay diagnostics to chat (for bug reports). |
 
-**Examples:** `/vd aura dump` · `/vd aura dump raid3 -v` · `/vd aura dump player HOT`
+**Examples:** `/vd aura dump` · `/vd aura dump raid3 -v` · `/vd aura dump player health_bar`
 
 ### Aura system
 
