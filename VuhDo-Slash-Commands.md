@@ -1,5 +1,3 @@
-# VuhDo Slash Commands
-
 VuhDo registers two equivalent chat commands, `/vd` and `/vuhdo`. Both run the same handler. VuhDo also registers `/rl` as a shortcut for the standard WoW UI reload (`ReloadUI`).
 
 This page lists every subcommand implemented in the addon. For a short in-game list of the most common commands, type `/vd`, `/vd help`, or `/vd ?`.
@@ -29,31 +27,6 @@ This page lists every subcommand implemented in the addon. For a short in-game l
 "VuhDo only" means VuhDo rebuilds its own frames; "Full UI" is a normal `/reload`.
 
 Support and developer commands are listed separately under Advanced and Troubleshooting.
-
-## Table of Contents
-
-* Quick reference
-* Introduction
-* General Commands
-  * Options
-  * Panel visibility
-  * Lock panels
-  * Reset panel positions
-  * Minimap and compartment icons
-  * Load profile and key layout
-  * Private tanks
-  * Main tank broadcast
-  * Roles
-  * Reload VuhDo UI
-  * About
-    * A personal note
-* Advanced and Troubleshooting
-  * Support and developer quick reference
-  * Bug-report diagnostics
-  * Aura system
-  * Profiling
-  * Rendering and performance experiments
-  * Developer-only commands
 
 ## Introduction
 
